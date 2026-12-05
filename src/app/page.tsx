@@ -11,6 +11,7 @@ const sections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Selected work" },
+  { id: "open-source", label: "Open source" },
   { id: "research", label: "Research" },
   { id: "writing", label: "Writing" },
   { id: "skills", label: "Skills" },
@@ -326,6 +327,66 @@ export default function V2Page() {
                       ))}
                     </div>
                   )}
+                </article>
+              ))}
+            </div>
+          </Section>
+
+          {/* Open source */}
+          <Section id="open-source" label="Open source">
+            <div className="flex flex-col gap-10">
+              {DATA.openSource.map((c) => (
+                <article key={c.href} className="flex flex-col gap-3">
+                  <div className={entryHeader}>
+                    <h3 className="font-display text-lg font-medium text-foreground tracking-tight text-pretty">
+                      <ExtLink
+                        href={c.href}
+                        className="decoration-transparent hover:decoration-foreground"
+                      >
+                        {c.title}
+                      </ExtLink>
+                    </h3>
+                    <div className="text-xs tabular-nums text-muted-foreground shrink-0">
+                      {c.dates}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.04] border border-border/80 px-2.5 py-0.5 text-muted-foreground">
+                      <span
+                        className="size-1.5 rounded-full bg-violet-500"
+                        aria-hidden
+                      />
+                      {c.status}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-border/80 px-2.5 py-0.5 font-mono text-muted-foreground">
+                      {c.repo}
+                    </span>
+                  </div>
+                  <div className={markdownBody}>
+                    <Markdown>{c.description}</Markdown>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {c.technologies.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-border/70 bg-foreground/[0.03] px-2.5 py-0.5 text-xs text-muted-foreground"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground mt-1">
+                    {c.links.map((l) => (
+                      <ExtLink
+                        key={l.href}
+                        href={l.href}
+                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                      >
+                        {l.type}
+                        <ArrowUpRight className="size-3" aria-hidden />
+                      </ExtLink>
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>

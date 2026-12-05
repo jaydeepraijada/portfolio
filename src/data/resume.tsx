@@ -299,6 +299,29 @@ export const DATA = {
     },
   ],
 
+  openSource: [
+    {
+      title: "Halo: keeping the pipeline-parallel remainder off stage 0",
+      repo: "whitecircle/halo",
+      href: "https://github.com/whitecircle/halo/pull/389",
+      dates: "December 2026",
+      status: "Merged",
+      description:
+        "[Halo](https://github.com/whitecircle/halo) is an open-source LLM post-training framework. Its pipeline-parallel split shrinks the last stage to pay for the output head, but a tie-break in how it spread the leftover layers gave them to stage 0, which already holds the embedding. Qwen3-8B on 4 stages split **[10, 10, 9, 7]**. I changed the split to hand the remainder to the middle stages first, giving **[9, 10, 10, 7]**.\n\n- **Measured by the maintainer** on 8× B300 (Qwen3-8B, 4 stages): the fullest GPU's peak memory fell from **61.17 to 55.72 GiB** (−5.45 GiB), with no change in throughput.\n- The checkpoint-resume error now prints the exact `pipeline_split` needed to resume a checkpoint saved under the old split, including its command-line form.\n- Tests pin the split on the full-size DeepSeek-V4 and GLM-5 configs, each of which loses one pipeline size, and catch the one-line mutants the reviewer tried. The PR went through a four-point maintainer review before it was approved and merged.",
+      technologies: [
+        "Pipeline Parallelism",
+        "Distributed Training",
+        "PyTorch",
+        "FSDP2",
+        "Checkpointing",
+      ],
+      links: [
+        { type: "Pull request", href: "https://github.com/whitecircle/halo/pull/389" },
+        { type: "Issue", href: "https://github.com/whitecircle/halo/issues/333" },
+      ],
+    },
+  ],
+
   writing: [
     {
       title: "5D Parallelism: how LLM training is split across GPUs",

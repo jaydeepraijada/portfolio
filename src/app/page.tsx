@@ -24,6 +24,7 @@ const socials = [
   { label: "x", url: DATA.contact.social.X.url },
   { label: "linkedin", url: DATA.contact.social.LinkedIn.url },
   { label: "substack", url: DATA.contact.social.Substack.url },
+  { label: "youtube", url: DATA.contact.social.YouTube.url },
 ];
 
 const skillGroups: { label: string; items: string[] }[] = [

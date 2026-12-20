@@ -16,6 +16,7 @@ export const DATA = {
       LinkedIn: { url: "https://www.linkedin.com/in/jaydeep-raijada-b8a735119/" },
       X: { url: "https://x.com/Jaydeep_25" },
       Substack: { url: "https://jaydeepraijada.substack.com" },
+      YouTube: { url: "https://www.youtube.com/@JaydeepRaijada" },
     },
   },
 

@@ -4,13 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {
-  title: "AI Engineering Services — Fine-Tuning, RAG & Agents",
+  title: "LLM Inference Optimization & AI Engineering",
   description:
-    "Freelance AI engineering: LLM fine-tuning & evals, RAG systems, AI agents, and automation. Fixed-scope projects, built and shipped by Jaydeep Raijada.",
+    "Freelance LLM inference work: audits and tuning for self-hosted models, private deployment, RAG, agents, automation, and AI consulting. Fixed-scope projects by Jaydeep Raijada.",
   openGraph: {
-    title: "AI Engineering Services — Fine-Tuning, RAG & Agents",
+    title: "LLM Inference Optimization & AI Engineering",
     description:
-      "Freelance AI engineering: LLM fine-tuning & evals, RAG systems, AI agents, and automation. Fixed-scope projects.",
+      "Audits and tuning for self-hosted LLMs, private deployment, RAG, agents, automation, and AI consulting. Fixed-scope projects.",
   },
 };
 
@@ -59,22 +59,60 @@ function ExtLink({
   );
 }
 
-const offerings: {
+type Offering = {
   title: string;
   outcome: string;
   includes: string[];
-}[] = [
+};
+
+const llmSystems: Offering[] = [
   {
-    title: "Model Fine-Tuning & Evaluation",
+    title: "Inference Audit & Tuning",
     outcome:
-      "For teams that have outgrown prompting. I domain-adapt or post-train open models so they're faster, cheaper, and better at your specific task, and I build the eval harness to prove it.",
+      "For teams already serving an open model that is too slow or too expensive. I benchmark it on your real traffic, find the bottleneck, tune it, and show you the numbers before and after.",
     includes: [
-      "SFT / LoRA / QLoRA / continued pre-training",
-      "RL post-training (GRPO, reward design)",
-      "Eval suite + benchmark vs. your current setup",
-      "Deployable checkpoint + handoff",
+      "Baseline: latency, throughput, memory, cost per token",
+      "Batching, prefix caching, quantization, speculative decoding",
+      "Quality checks, so a speedup never hides worse answers",
+      "Before/after report, with configs you can rerun",
     ],
   },
+  {
+    title: "Private LLM Deployment",
+    outcome:
+      "For teams whose data can't leave their systems. I set up an open model on your own GPUs or cloud account, behind an OpenAI-compatible API your apps can already talk to.",
+    includes: [
+      "Model and hardware sizing for your workload",
+      "vLLM or SGLang, configured and load-tested",
+      "OpenAI-compatible API, with streaming and tool calls",
+      "Monitoring, documentation, and handoff",
+    ],
+  },
+  {
+    title: "Evals & Agent Harnesses",
+    outcome:
+      "For teams changing models or prompts on gut feel. I build a repeatable test harness around your task, so you can tell a real improvement from noise.",
+    includes: [
+      "Test set built from your real cases",
+      "Checks in plain code wherever possible",
+      "Tool-calling and multi-step agent tests",
+      "Side-by-side comparison of models and settings",
+    ],
+  },
+  {
+    title: "Fine-Tuning Small Models",
+    outcome:
+      "For narrow tasks where a large model is overkill. I adapt a small open model to your task and measure it against what you use today.",
+    includes: [
+      "SFT, LoRA / QLoRA, continued pre-training",
+      "DPO and GRPO, with reward design",
+      "Benchmark against your current setup",
+      "Deployable checkpoint and handoff",
+    ],
+  },
+];
+
+const aiEngineering: Offering[] = [
   {
     title: "RAG & Knowledge Systems",
     outcome:
@@ -98,25 +136,35 @@ const offerings: {
     ],
   },
   {
-    title: "AI Audit & Advisory",
+    title: "AI Consulting & Advisory",
     outcome:
-      "A focused sprint to assess an existing LLM system or map where AI can actually help your business, ending in a concrete, prioritized roadmap you can act on.",
+      "A focused sprint to review an existing AI system or map where AI can actually help your business, ending in a concrete, prioritized roadmap you can act on.",
     includes: [
       "System / opportunity review",
-      "Eval harness for what you already run",
+      "Build, buy, or skip recommendations",
       "Prioritized roadmap + cost estimate",
       "1–2 week turnaround",
     ],
   },
 ];
 
+const offerings = [...llmSystems, ...aiEngineering];
+
 const mailto = (email: string) =>
   `mailto:${email}?subject=${encodeURIComponent("Project inquiry")}`;
 
 const faqs: { q: string; a: string }[] = [
   {
+    q: "What do you need from me for an audit?",
+    a: "Your current serving setup, access to the hardware or a matching machine, and a sample of real requests. Anonymized or synthetic requests work if the originals are sensitive.",
+  },
+  {
+    q: "What if there isn't much to gain?",
+    a: "Then the report says so, with the measurements behind it. Sometimes the right answer is a different model, different hardware, or a hosted API.",
+  },
+  {
     q: "Do you work remotely?",
-    a: "Yes. I'm based in Bangalore (IST) and work with clients anywhere, mostly async with scheduled overlap for calls.",
+    a: "Yes. I'm based in Mumbai (IST) and work with clients anywhere, mostly async with scheduled overlap for calls.",
   },
   {
     q: "Who owns the work?",
@@ -124,18 +172,18 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What size of project do you take on?",
-    a: "Anything from a 1–2 week audit or eval sprint to a multi-month build. If a project needs more hands than mine, I'll say so up front.",
+    a: "Anything from a 1–2 week audit to a longer build. If a project needs more hands than mine, I'll say so up front.",
   },
   {
     q: "What should my first email include?",
-    a: "What you're trying to do, what data or system you already have, and your rough timeline. Two or three sentences is enough — I'll come back with questions or a call slot.",
+    a: "What you're trying to do, what you already have (data, model, hardware), and your rough timeline. Two or three sentences is enough — I'll come back with questions or a call slot.",
   },
 ];
 
 const process: { step: string; detail: string }[] = [
   { step: "Intro call", detail: "A free 20-minute call to understand the problem and whether I'm the right fit." },
   { step: "Fixed-scope proposal", detail: "Clear deliverables, timeline, and price. No open-ended hourly billing." },
-  { step: "Build", detail: "I build it, with progress you can see along the way." },
+  { step: "Measure & build", detail: "I do the work, with measurements you can see along the way." },
   { step: "Handoff & support", detail: "Deployed, documented, and maintained, with ongoing support where it makes sense." },
 ];
 
@@ -144,15 +192,15 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ProfessionalService",
-      name: "Jaydeep Raijada — AI Engineering Services",
+      name: "Jaydeep Raijada — LLM Inference & AI Engineering",
       url: `${DATA.url}/services`,
       email: DATA.contact.email,
       description:
-        "AI engineering services: model fine-tuning & evals, RAG, AI agents, and automation.",
+        "LLM inference optimization, private model deployment, evals, fine-tuning, RAG, AI agents, automation, and consulting.",
       areaServed: "Worldwide",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Bangalore",
+        addressLocality: "Mumbai",
         addressCountry: "IN",
       },
       founder: { "@type": "Person", name: DATA.name, url: DATA.url },
@@ -216,10 +264,9 @@ export default function ServicesPage() {
             Work with me
           </h1>
           <p className="text-[15px] leading-relaxed text-muted-foreground text-pretty">
-            I help teams and businesses build and ship AI, from custom model
-            fine-tuning to RAG, agents, and automation. I&apos;m an applied AI
-            engineer who trains and deploys models in the open; you get the
-            depth without the agency overhead.
+            I make self-hosted LLMs faster and cheaper, and prove it on your
+            workload. I also build RAG systems, agents, and automation, and
+            advise teams on where AI is worth using.
           </p>
           <p className="text-[15px] text-foreground/85 mt-4">
             Currently taking on a few projects. Reach me at{" "}
@@ -235,9 +282,32 @@ export default function ServicesPage() {
 
         <div className="flex flex-col gap-14">
           {/* Offerings */}
-          <Section label="What I build">
+          <Section label="LLM inference & models">
             <div className="flex flex-col gap-10">
-              {offerings.map((o) => (
+              {llmSystems.map((o) => (
+                <article key={o.title} className="flex flex-col gap-3">
+                  <h3 className="text-[15px] font-medium text-foreground tracking-tight">
+                    {o.title}
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-foreground/75 text-pretty">
+                    {o.outcome}
+                  </p>
+                  <ul className="flex flex-col gap-1 text-[14px] text-muted-foreground">
+                    {o.includes.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="text-border select-none">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </Section>
+
+          <Section label="AI engineering & consulting">
+            <div className="flex flex-col gap-10">
+              {aiEngineering.map((o) => (
                 <article key={o.title} className="flex flex-col gap-3">
                   <h3 className="text-[15px] font-medium text-foreground tracking-tight">
                     {o.title}
@@ -282,13 +352,28 @@ export default function ServicesPage() {
           {/* Proof */}
           <Section label="Why me">
             <p className="text-[15px] leading-relaxed text-foreground/85 text-pretty">
-              I don&apos;t just integrate APIs. I train models from scratch and
-              ship them publicly. I trained a 1.5B RL safety monitor to 0.893
-              AUROC (Top 100 at the Hugging Face × Meta OpenEnv Hackathon),
-              domain-adapted a small model for a 20% perplexity drop, and built
-              a full LLM training stack by hand. I&apos;ve also shipped to
-              production: an LLM-based customer-feedback pipeline running at a
-              Fortune 50 retailer. That depth is what you get on your project.
+              I know how serving engines work because I&apos;ve built one.{" "}
+              <ExtLink href="https://github.com/jaydeepraijada/tinyserve">
+                tinyserve
+              </ExtLink>{" "}
+              is a vLLM-style engine in one Python file, with a paged KV cache,
+              prefix caching, and continuous batching. On 100 real prompts it
+              finished in 5.7s, against 99.3s for Hugging Face generate with
+              static batches.
+            </p>
+            <p className="text-[15px] leading-relaxed text-foreground/85 text-pretty mt-4">
+              I also fix the frameworks other people run.{" "}
+              <ExtLink href="https://github.com/whitecircle/halo/pull/389">
+                My merged change to Halo
+              </ExtLink>
+              , an open-source LLM training framework, cut peak memory on the
+              fullest GPU from 61.17 to 55.72 GiB with no loss in throughput, as
+              measured by the maintainer on 8× B300.
+            </p>
+            <p className="text-[15px] leading-relaxed text-foreground/85 text-pretty mt-4">
+              Before this, I built an LLM pipeline for customer feedback that ran
+              in production at Lowe&apos;s. When something doesn&apos;t work, I
+              report that too.
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground mt-4">
               <Link
@@ -334,8 +419,8 @@ export default function ServicesPage() {
           {/* Contact */}
           <Section label="Get started">
             <p className="text-[15px] leading-relaxed text-foreground/85 text-pretty">
-              Tell me what you&apos;re trying to do and I&apos;ll tell you
-              honestly whether AI is the right tool and how I&apos;d approach it.
+              Tell me what you&apos;re trying to build or fix. I&apos;ll tell
+              you honestly whether I can help and how I&apos;d approach it.
               Email{" "}
               <ExtLink href={mailto(DATA.contact.email)}>
                 {DATA.contact.email}

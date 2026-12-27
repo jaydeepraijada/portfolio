@@ -1,7 +1,7 @@
 export const DATA = {
   name: "Jaydeep Raijada",
   url: "https://jaydeepraijada.com",
-  location: "Bangalore, India",
+  location: "Mumbai, India",
   avatarUrl: "/profile.jpg",
   description:
     "I build LLM systems from scratch, for both training and inference, and I post-train small language models to see how far they can be pushed.",
